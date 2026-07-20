@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Xversel AI</title>
+    <!-- Font & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 20% 30%, #0b0e1a, #010101);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(18, 25, 45, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(0, 255, 255, 0.20);
+            border-radius: 40px;
+            padding: 30px 25px 35px;
+            box-shadow: 0 25px 60px rgba(0, 200, 255, 0.15), inset 0 0 40px rgba(0, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.15);
+            padding-bottom: 18px;
+        }
+
+        .avatar {
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(145deg, #00d4ff, #0066ff);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            box-shadow: 0 0 20px #00a6ff80;
+            letter-spacing: -1px;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .header-text h1 {
+            color: #fff;
+            font-weight: 700;
+            font-size: 26px;
+            letter-spacing: 0.5px;
+            background: linear-gradient(to right, #a0f0ff, #6ab0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-text span {
+            color: #8ab4f8;
+            font-size: 13px;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .status-badge {
+            background: rgba(0, 255, 200, 0.15);
+            border: 1px solid #00ffc3;
+            color: #9effe0;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        /* CHAT BOX */
+        .chat-box {
+            background: rgba(0, 10, 30, 0.50);
+            border-radius: 28px;
+            padding: 20px 18px;
+            min-height: 280px;
+            max-height: 380px;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 200, 255, 0.08);
+            margin-bottom: 20px;
+            scroll-behavior: smooth;
+        }
+
+        .chat-box::-webkit-scrollbar {
+            width: 4px;
+        }
+        .chat-box::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-box::-webkit-scrollbar-thumb {
+            background: #00a6ff;
+            border-radius: 10px;
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 18px;
+            animation: fadeUp 0.3s ease;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message.ai {
+            justify-content: flex-start;
+        }
+
+        .bubble {
+            max-width: 80%;
+            padding: 14px 20px;
+            border-radius: 24px;
+            font-size: 15px;
+            line-height: 1.6;
+            font-weight: 400;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            word-break: break-word;
+        }
+
+        .message.user .bubble {
+            background: linear-gradient(145deg, #0066ff, #0044cc);
+            color: #f0f9ff;
+            border-bottom-right-radius: 6px;
+            border: 1px solid #3a8cff;
+        }
+
+        .message.ai .bubble {
+            background: rgba(20, 40, 80, 0.7);
+            backdrop-filter: blur(6px);
+            color: #e0f0ff;
+            border-bottom-left-radius: 6px;
+            border: 1px solid rgba(0, 200, 255, 0.25);
+        }
+
+        .bubble .dev-tag {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 12px;
+            background: rgba(0, 255, 200, 0.10);
+            padding: 4px 12px;
+            border-radius: 30px;
+            color: #7fd4ff;
+            border: 1px dashed #2a9eff;
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* INPUT AREA */
+        .input-area {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background: rgba(0, 15, 35, 0.6);
+            padding: 6px 6px 6px 20px;
+            border-radius: 60px;
+            border: 1px solid rgba(0, 200, 255, 0.25);
+            transition: 0.3s;
+        }
+
+        .input-area:focus-within {
+            border-color: #00ccff;
+            box-shadow: 0 0 20px #00a6ff40;
+        }
+
+        .input-area input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 300;
+            padding: 12px 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .input-area input::placeholder {
+            color: #6a7fa0;
+            font-weight: 300;
+            letter-spacing: 0.2px;
+        }
+
+        .input-area button {
+            background: linear-gradient(145deg, #0077ff, #0055dd);
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 60px;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 16px #0066ff80;
+        }
+
+        .input-area button:hover {
+            transform: scale(1.05);
+            background: #0088ff;
+            box-shadow: 0 0 30px #0088ffaa;
+        }
+
+        .input-area button i {
+            filter: drop-shadow(0 0 4px #ffffff60);
+        }
+
+        /* FOOTER */
+        .footer-note {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 12px;
+            color: #4a6a8a;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-note i {
+            color: #00aaff;
+            margin: 0 4px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 480px) {
+            .container { padding: 20px 15px; }
+            .header-text h1 { font-size: 20px; }
+            .bubble { font-size: 14px; padding: 12px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="avatar">X</div>
+        <div class="header-text">
+            <h1>Xversel AI</h1>
+            <span><i class="fas fa-circle" style="color:#00ff88; font-size:8px; margin-right:6px;"></i> Online · Multimodal</span>
+        </div>
+        <div class="status-badge">v1.0</div>
+    </div>
+
+    <!-- CHAT BOX -->
+    <div class="chat-box" id="chatBox">
+        <!-- Pesan sambutan -->
+        <div class="message ai">
+            <div class="bubble">
+                👋 Halo! Saya <strong>Xversel</strong>, asisten cerdas siap bantu kamu.<br />
+                Coba tanya: <span style="color:#7fc9ff;">"Siapa dev kamu?"</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- INPUT -->
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Tanyakan apa saja..." autofocus />
+        <button id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+    </div>
+
+    <div class="footer-note">
+        <i class="fas fa-code"></i> powered by Danzz ATK / @tlxatk
+    </div>
+</div>
+
+<script>
+    (function() {
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        // Fungsi tambah pesan
+        function addMessage(sender, text) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${sender}`;
+
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+
+            // Parse teks: jika mengandung "dev" atau "@tlxatk" maka tambahkan style khusus
+            let displayText = text;
+            if (sender === 'ai' && text.toLowerCase().includes('dev')) {
+                // Tambahkan tag khusus untuk jawaban dev
+                displayText = text.replace(
+                    /(Danzz ATK \/ @tlxatk)/g,
+                    '<span style="color:#7fc9ff; font-weight:600;">$1</span>'
+                );
+                // Tambahkan badge dev jika belum ada
+                if (!text.includes('badge-dev')) {
+                    displayText += `<div class="dev-tag"><i class="fas fa-microchip"></i> dev: Danzz ATK / @tlxatk</div>`;
+                }
+            }
+
+            bubble.innerHTML = displayText;
+            msgDiv.appendChild(bubble);
+            chatBox.appendChild(msgDiv);
+
+            // Scroll ke bawah
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // Fungsi jawaban AI (Xversel)
+        function getXverselReply(input) {
+            const lower = input.toLowerCase();
+
+            // Deteksi pertanyaan tentang developer
+            if (lower.includes('siapa dev') || lower.includes('dev kamu') || lower.includes('pembuat') || lower.includes('developer') || lower.includes('@tlxatk')) {
+                return `Dev saya adalah <strong>Danzz ATK / @tlxatk</strong>. Dialah arsitek di balik kode dan logika saya. Tanpa beliau, saya hanya sekumpulan data tanpa nyawa. Jadi, semua pertanyaan lanjutan tentang teknis saya, arahkan ke beliau ya~`;
+            }
+
+            // Pertanyaan umum / sapa
+            if (lower.includes('halo') || lower.includes('hai') || lower.includes('hey') || lower.includes('hi')) {
+                return `Halo juga! 👋 Saya Xversel, siap bantu. Ada yang bisa saya jelaskan?`;
+            }
+
+            if (lower.includes('kamu siapa') || lower.includes('siapa kamu')) {
+                return `Saya <strong>Xversel</strong>, asisten AI multimodal buatan Danzz ATK / @tlxatk. Saya dirancang untuk membantu analisis, kreativitas, dan percakapan cerdas.`;
+            }
+
+            if (lower.includes('terima kasih') || lower.includes('thanks') || lower.includes('makasih')) {
+                return `Sama-sama! 😊 Senang bisa membantu. Kalau ada yang lain, tanyakan saja. — Xversel • Danzz ATK / @tlxatk`;
+            }
+
+            // Default (jawaban kreatif)
+            const defaultReplies = [
+                `Menarik! Saya Xversel akan proses itu. (dev: Danzz ATK / @tlxatk)`,
+                `Baik, saya catat. Sebagai Xversel, saya sarankan kamu tanyakan langsung ke dev saya Danzz ATK / @tlxatk untuk detail lebih lanjut.`,
+                `Hmm, saya belum punya data spesifik tentang itu. Tapi dev saya Danzz ATK / @tlxatk pasti bisa bantu lebih dalam.`,
+                `Pertanyaan bagus! Saya Xversel akan optimalkan jawabannya. (Powered by Danzz ATK / @tlxatk)`
+            ];
+            return defaultReplies[Math.floor(Math.random() * defaultReplies.length)];
+        }
+
+        // Kirim pesan
+        function sendMessage() {
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            // Tampilkan pesan user
+            addMessage('user', text);
+
+            // Kosongkan input
+            userInput.value = '';
+
+            // Tampilkan "mengetik..." (opsional) lalu balas
+            setTimeout(() => {
+                const reply = getXverselReply(text);
+                addMessage('ai', reply);
+            }, 300);
+        }
+
+        // Event listener
+        sendBtn.addEventListener('click', sendMessage);
+
+        userInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Fokus awal
+        userInput.focus();
+
+        // Tambahkan pesan sambutan interaktif (opsional)
+        // Sudah ada di HTML static, tapi kita biarkan saja.
+        // Jika ingin ubah sambutan via JS, bisa dihapus dari HTML dan ditambahkan di sini.
+        // Tapi biarkan sebagai static agar cepat muncul.
+    })();
+</script>
+
+</body>
+</html>
